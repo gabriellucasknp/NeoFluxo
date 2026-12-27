@@ -34,8 +34,8 @@ export function AtestadoDocument({
   const printRef = useRef<HTMLDivElement>(null);
 
   const validationUrl = atestado?.uniqueIdentifier
-    ? `${window.location.origin}/validar?codigo=${encodeURIComponent(atestado.uniqueIdentifier)}`
-    : `${window.location.origin}/validar?codigo=${encodeURIComponent(project.code)}`;
+    ? `${window.location.origin}${import.meta.env.BASE_URL}validar?codigo=${encodeURIComponent(atestado.uniqueIdentifier)}`
+    : `${window.location.origin}${import.meta.env.BASE_URL}validar?codigo=${encodeURIComponent(project.code)}`;
 
   useEffect(() => {
     QRCode.toDataURL(validationUrl, {

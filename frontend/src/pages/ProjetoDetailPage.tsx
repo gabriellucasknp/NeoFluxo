@@ -36,7 +36,7 @@ export function ProjetoDetailPage() {
 
   useEffect(() => {
     if (project?.atestado) {
-      const validateUrl = `${window.location.origin}/validar?codigo=${project.atestado.uniqueIdentifier}`;
+      const validateUrl = `${window.location.origin}${import.meta.env.BASE_URL}validar?codigo=${project.atestado.uniqueIdentifier}`;
       QRCode.toDataURL(validateUrl, { width: 200, margin: 1 }).then(setQrUrl).catch(() => {});
     }
   }, [project]);
@@ -377,7 +377,7 @@ export function ProjetoDetailPage() {
               <div className="mt-6 flex items-center justify-between border-t border-line pt-6">
                 <div className="text-xs text-muted">
                   <p>Valide este documento em:</p>
-                  <p className="font-medium text-accent-fg">{window.location.origin}/validar?codigo={project.atestado.uniqueIdentifier}</p>
+                  <p className="font-medium text-accent-fg">{window.location.origin}{import.meta.env.BASE_URL}validar?codigo={project.atestado.uniqueIdentifier}</p>
                 </div>
                 {qrUrl && <img src={qrUrl} alt="QR Code" className="h-24 w-24" />}
               </div>

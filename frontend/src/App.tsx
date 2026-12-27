@@ -80,7 +80,7 @@ function App() {
   return (
     <AuthProvider>
       <ProjectProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <AppRoutes />
           {DemoBanner && <Suspense fallback={null}><DemoBanner /></Suspense>}
         </BrowserRouter>

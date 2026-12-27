@@ -71,7 +71,7 @@ export function ValidarAtestadoPage() {
             <Logo />
             <span className="hidden border-l border-line pl-4 text-xs font-medium text-muted sm:block">Autenticação de atestado</span>
           </div>
-          <a href="/" className="flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent-fg transition-colors">
+          <a href={import.meta.env.BASE_URL} className="flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent-fg transition-colors">
             <ArrowLeft className="h-4 w-4" />
             Portal Corporativo
           </a>

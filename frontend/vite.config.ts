@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Base configuravel: '/' por padrao (dev/Docker); '/NeoFluxo/' no GitHub Pages (VITE_BASE).
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   resolve: {
     alias: {
